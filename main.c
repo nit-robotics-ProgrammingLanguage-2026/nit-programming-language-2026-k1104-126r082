@@ -1,31 +1,51 @@
-#include <stdio.h>
 
-void f(int *x, int *y)
-{
-    int t = *x;
-    *x = *y;
-    *y = t;
-}
+#include <stdio.h>
 
 int main(void)
 {
-    int n, a[100], i, j, k;
-    if (scanf("%d", &n) != 1) return 0;
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (i = 0; i < n - 1; i++)
+    int numbers[1000];
+    int count;
+
+    if (scanf("%d", &count) != 1)
+        return 0;
+
+    if (count < 1 || count > 1000)
+        return 0;
+
+    // 配列に整数を読み込む
+    for (int index = 0; index < count; index++)
     {
-        k = i;
-        for (j = i + 1; j < n; j++)
+        if (scanf("%d", &numbers[index]) != 1)
+            return 0;
+    }
+
+    // 最小値を探して順番に並べ替える
+    for (int start = 0; start < count - 1; start++)
+    {
+        int smallest = start;
+
+        for (int current = start + 1; current < count; current++)
         {
-            if (a[j] < a[k]) k = j;
+            if (numbers[current] < numbers[smallest])
+                smallest = current;
         }
-        if (k != i) f(&a[i], &a[k]);
+
+        if (smallest != start)
+        {
+            int temporary = numbers[start];
+            numbers[start] = numbers[smallest];
+            numbers[smallest] = temporary;
+        }
     }
-    for (i = 0; i < n; i++)
+
+    for (int index = 0; index < count; index++)
     {
-        printf("%d", a[i]);
-        if (i < n - 1) printf(" ");
+        if (index > 0)
+            printf(" ");
+
+        printf("%d", numbers[index]);
     }
+
     printf("\n");
     return 0;
 }
